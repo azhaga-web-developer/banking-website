@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust Bank | Transactions</title>
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .filters-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        .search-box {
+            position: relative;
+            flex: 2;
+            min-width: 250px;
+        }
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-pill);
+            background: var(--bg-card);
+            color: var(--text-main);
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+        .search-box input:focus {
+            border-color: var(--primary-blue);
+        }
+        
+        .tx-table-container {
+            overflow-x: auto;
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--border-color);
+        }
+        .tx-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .tx-table th {
+            background: var(--bg-main);
+            color: var(--text-muted);
+            font-weight: 500;
+            padding: 1rem;
+            font-size: 0.875rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .tx-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        .tx-table tbody tr {
+            transition: background var(--transition-fast);
+        }
+        .tx-table tbody tr:hover {
+            background: var(--bg-main);
+        }
+        .tx-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .tx-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--border-radius-pill);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .tx-status.completed { background: var(--success-bg); color: var(--success); }
+        .tx-status.pending { background: var(--warning-bg); color: var(--warning); }
+        
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding: 1rem 0;
+        }
+        .page-info {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        .page-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            color: var(--text-main);
+            transition: all var(--transition-fast);
+        }
+        .page-btn:hover:not(:disabled) {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        .page-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--bg-main);
+        }
+    </style>
+</head>
+<body class="app-body">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Re-used structure -->
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <h1>FinTrust</h1>
+            </div>
+            <button class="menu-toggle" id="mobileMenuClose"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="accounts.html" class="nav-link"><i class="fas fa-wallet"></i> <span>Accounts</span></a></li>
+                <li class="nav-item active"><a href="transactions.html" class="nav-link"><i class="fas fa-exchange-alt"></i> <span>Transactions</span></a></li>
+                <li class="nav-item"><a href="transfer.html" class="nav-link"><i class="fas fa-paper-plane"></i> <span>Transfer Money</span></a></li>
+                <li class="nav-item"><a href="cards.html" class="nav-link"><i class="fas fa-credit-card"></i> <span>Cards</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="profile.html" class="nav-link"><i class="fas fa-cog"></i> <span>Settings</span></a>
+            <a href="#" class="nav-link text-danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="mobileMenuOpen"><i class="fas fa-bars"></i></button>
+                <h2 class="page-title">Transaction History</h2>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle header-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="dashboard-container">
+            <div class="dashboard-card glass-card">
+                
+                <div class="card-header" style="flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                    <h3>All Transactions</h3>
+                    <button class="btn btn-outline" onclick="Toast.show('Statement downloaded successfully.', 'success')">
+                        <i class="fas fa-download"></i> Download Statement
+                    </button>
+                </div>
+
+                <div class="filters-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search by description or transaction ID...">
+                    </div>
+                    <div class="filter-group">
+                        <select class="custom-select" id="typeFilter" style="width: 100%;">
+                            <option value="all">All Types</option>
+                            <option value="credit">Credits Only</option>
+                            <option value="debit">Debits Only</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <input type="date" id="dateFilter" class="custom-select" style="width: 100%; font-family: inherit;">
+                    </div>
+                </div>
+
+                <div class="tx-table-container">
+                    <table class="tx-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Transaction Details</th>
+                                <th>Transaction ID</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="txTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <div class="page-info" id="pageInfo">Showing 1-10 of 24 transactions</div>
+                    <div class="page-controls" id="paginationControls">
+                        <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Component -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/transactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust Bank | Dashboard</title>
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="app-body">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <h1>FinTrust</h1>
+            </div>
+            <button class="menu-toggle" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="accounts.html" class="nav-link">
+                        <i class="fas fa-wallet"></i>
+                        <span>Accounts</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="transactions.html" class="nav-link">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="transfer.html" class="nav-link">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Transfer Money</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="cards.html" class="nav-link">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Cards</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <a href="#" class="nav-link text-danger" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="mobileMenuOpen">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Dashboard</h2>
+            </div>
+            
+            <div class="header-right">
+                <button class="theme-toggle header-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <div class="notification-wrapper">
+                    <button class="header-btn notification-btn" id="notificationBtn">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <!-- Notification Dropdown -->
+                    <div class="dropdown-menu notification-menu" id="notificationMenu">
+                        <div class="dropdown-header">
+                            <h3>Notifications</h3>
+                            <a href="#" class="text-xs">Mark all read</a>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <div class="icon-circle success"><i class="fas fa-arrow-down"></i></div>
+                                <div>
+                                    <p class="text-sm">Salary credited to Savings Acc</p>
+                                    <span class="text-xs text-muted">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="icon-circle warning"><i class="fas fa-exclamation"></i></div>
+                                <div>
+                                    <p class="text-sm">Low balance in Current Acc</p>
+                                    <span class="text-xs text-muted">Yesterday</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="user-profile-wrapper">
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar">AJ</div>
+                        <div class="user-info">
+                            <span class="user-name" id="userNameLabel">Alex Johnson</span>
+                            <span class="user-type">Premium User</span>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </div>
+                    <!-- Profile Dropdown -->
+                    <div class="dropdown-menu profile-menu" id="profileMenu">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="far fa-user"></i> My Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-shield-alt"></i> Security Setting
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item text-danger" id="dropdownLogoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container">
+            <!-- Welcome Row -->
+            <div class="welcome-section">
+                <div>
+                    <h1 class="welcome-text">Good Morning, <span class="text-primary-blue" id="welcomeName">Alex</span>!</h1>
+                    <p class="text-muted">Here's your financial summary for today.</p>
+                </div>
+                <div class="date-display" id="currentDate"></div>
+            </div>
+
+            <!-- Stats Overview Cards -->
+            <div class="stats-grid">
+                <!-- Total Balance Card -->
+                <div class="stat-card glass-card gradient-primary">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Available Balance</span>
+                        <i class="fas fa-wallet bg-icon"></i>
+                    </div>
+                    <div class="stat-amount" id="totalBalance">₹ 1,97,250.50</div>
+                    <div class="stat-footer">
+                        <span class="trend positive"><i class="fas fa-arrow-up"></i> 12.5%</span>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+                <!-- Monthly Income -->
+                <div class="stat-card glass-card">
+                    <div class="stat-icon success-bg"><i class="fas fa-arrow-down text-success"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-title text-muted">Monthly Income</span>
+                        <h3 class="stat-value text-main" id="monthlyIncome">₹ 85,000.00</h3>
+                    </div>
+                </div>
+
+                <!-- Monthly Expenses -->
+                <div class="stat-card glass-card">
+                    <div class="stat-icon danger-bg"><i class="fas fa-arrow-up text-danger"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-title text-muted">Monthly Expenses</span>
+                        <h3 class="stat-value text-main" id="monthlyExpenses">₹ 32,450.00</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Main Chart -->
+                <div class="dashboard-card chart-card glass-card">
+                    <div class="card-header">
+                        <h3>Financial Overview</h3>
+                        <select class="custom-select" id="chartFilter">
+                            <option value="6M">Last 6 Months</option>
+                            <option value="1Y">Last Year</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="overviewChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="sidebar-column">
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card glass-card">
+                        <div class="card-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions-grid">
+                            <a href="transfer.html" class="quick-action-btn">
+                                <div class="qa-icon"><i class="fas fa-paper-plane"></i></div>
+                                <span>Send Money</span>
+                            </a>
+                            <a href="#" class="quick-action-btn">
+                                <div class="qa-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                                <span>Pay Bills</span>
+                            </a>
+                            <a href="cards.html" class="quick-action-btn">
+                                <div class="qa-icon"><i class="fas fa-credit-card"></i></div>
+                                <span>Cards</span>
+                            </a>
+                            <a href="#" class="quick-action-btn">
+                                <div class="qa-icon"><i class="fas fa-mobile-alt"></i></div>
+                                <span>Recharge</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="dashboard-card glass-card">
+                        <div class="card-header">
+                            <h3>Recent Activity</h3>
+                            <a href="transactions.html" class="text-sm">View All</a>
+                        </div>
+                        <div class="transaction-list" id="recentTransactionsList">
+                            <!-- Transactions populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

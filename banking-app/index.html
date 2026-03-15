@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust Bank | Login</title>
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+    
+    <!-- Theme Toggle (absolute positioned) -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="login-container">
+        <!-- Left Side: Branding/Visuals -->
+        <div class="login-hero">
+            <div class="hero-content">
+                <div class="logo">
+                    <div class="logo-icon">H</div>
+                    <h1>FinTrust Bank</h1>
+                </div>
+                <h2>Welcome to Next-Gen Banking</h2>
+                <p>Experience seamless, secure, and modern financial services at your fingertips.</p>
+                <div class="hero-graphics">
+                    <!-- Decorative abstract shapes for modern feel -->
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form (Glassmorphism) -->
+        <div class="login-form-wrapper">
+            <div class="glass-card login-card">
+                <div class="mobile-logo logo">
+                    <div class="logo-icon">H</div>
+                    <h1>FinTrust Bank</h1>
+                </div>
+                <h2>Secure Login</h2>
+                <p class="subtitle">Access your net banking dashboard</p>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="login-form active-form" novalidate>
+                    <div class="input-group">
+                        <label for="customerId">Customer ID <span class="text-danger">*</span></label>
+                        <div class="input-with-icon">
+                            <i class="far fa-user"></i>
+                            <input type="text" id="customerId" name="customerId" placeholder="Enter Customer ID" required autocomplete="off">
+                        </div>
+                        <span class="error-message" id="customerError"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password <span class="text-danger">*</span></label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" name="password" placeholder="Enter Password" required>
+                            <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="custom-checkbox"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-animate">
+                        <span class="btn-text">Secure Login</span>
+                        <i class="fas fa-arrow-right btn-icon"></i>
+                        <div class="loader-spinner default-hidden" id="loginLoader"></div>
+                    </button>
+
+
+
+                    <div class="security-notice">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>End-to-end 256-bit encrypted secure connection</span>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Authentication Logic -->
+
+    <script src="js/script.js"></script>
+</body>
+</html>

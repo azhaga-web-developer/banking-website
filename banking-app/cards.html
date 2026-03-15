@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust Bank | Cards</title>
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Virtual Card UI */
+        .credit-card-ui {
+            width: 100%;
+            height: 220px;
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .credit-card-ui:hover {
+            transform: translateY(-5px);
+        }
+
+        .credit-card-ui.frozen {
+            filter: grayscale(100%) opacity(0.8);
+        }
+
+        /* Dynamic Gradients for Cards */
+        .card-bg-1 {
+            background: linear-gradient(135deg, #111827 0%, #374151 100%); /* Premium Black */
+        }
+        .card-bg-2 {
+            background: linear-gradient(135deg, #004c8f 0%, #0093E9 100%); /* Primary Blue */
+        }
+
+        /* Glassmorphism Accents */
+        .card-glass-accent {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+        .accent-1 { width: 300px; height: 300px; top: -100px; right: -50px; }
+        .accent-2 { width: 150px; height: 150px; bottom: -50px; left: -50px; }
+
+        .card-top {
+            display: flex; justify-content: space-between; align-items: flex-start; z-index: 2;
+        }
+        .chip {
+            width: 45px; height: 35px; background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+            border-radius: 6px; position: relative; overflow: hidden;
+            display: inline-block;
+        }
+        .chip::after {
+            content:''; position: absolute; top:50%; left:0; width:100%; height:1px; background: rgba(0,0,0,0.2);
+        }
+        .chip::before {
+            content:''; position: absolute; left:50%; top:0; height:100%; width:1px; background: rgba(0,0,0,0.2);
+        }
+
+        .card-number {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.4rem; letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            z-index: 2; text-align: left;
+            margin-top: 1rem;
+        }
+
+        .card-bottom {
+            display: flex; justify-content: space-between; align-items: flex-end; z-index: 2;
+        }
+        .card-holder {
+            display: flex; flex-direction: column;
+        }
+        .holder-label, .expiry-label {
+            font-size: 0.65rem; text-transform: uppercase; opacity: 0.8; margin-bottom: 2px;
+        }
+        .holder-name { font-weight: 500; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;}
+        .expiry-date { font-weight: 500; font-family: monospace; font-size: 1rem;}
+        
+        .card-network { font-size: 2rem; font-style: italic; font-weight: 700; opacity: 0.9; }
+
+        .card-wrapper {
+            background: var(--bg-card);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .card-controls {
+            display: flex; flex-direction: column; gap: 1rem;
+        }
+        .card-limits {
+            background: var(--bg-main); padding: 1rem; border-radius: var(--border-radius-md);
+        }
+        .limit-row {
+            display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.875rem;
+        }
+        .limit-row:last-child { margin-bottom: 0; }
+        .limit-bar-bg {
+            width: 100%; height: 6px; background: var(--border-color); border-radius: 3px; position: relative; margin-top: 0.5rem;
+        }
+        .limit-bar-fill {
+            height: 100%; background: var(--primary-blue); border-radius: 3px;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--success); transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+            background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--danger); }
+        input:checked + .slider:before { transform: translateX(26px); }
+        
+        .toggle-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.5rem 0; border-top: 1px solid var(--border-color);
+        }
+
+    </style>
+</head>
+<body class="app-body">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Re-used structure -->
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <h1>FinTrust</h1>
+            </div>
+            <button class="menu-toggle" id="mobileMenuClose"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="accounts.html" class="nav-link"><i class="fas fa-wallet"></i> <span>Accounts</span></a></li>
+                <li class="nav-item"><a href="transactions.html" class="nav-link"><i class="fas fa-exchange-alt"></i> <span>Transactions</span></a></li>
+                <li class="nav-item"><a href="transfer.html" class="nav-link"><i class="fas fa-paper-plane"></i> <span>Transfer Money</span></a></li>
+                <li class="nav-item active"><a href="cards.html" class="nav-link"><i class="fas fa-credit-card"></i> <span>Cards</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="profile.html" class="nav-link"><i class="fas fa-cog"></i> <span>Settings</span></a>
+            <a href="#" class="nav-link text-danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+        </div>
+    </aside>
+
+     <!-- Main Content -->
+     <main class="main-content" id="mainContent">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="mobileMenuOpen"><i class="fas fa-bars"></i></button>
+                <h2 class="page-title">My Cards</h2>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle header-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="cards-grid" id="cardsGrid">
+                <!-- Data populated by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Component -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = JSON.parse(localStorage.getItem('bankingData'));
+            if (!data) return;
+
+            const cardsGrid = document.getElementById('cardsGrid');
+            
+            data.cards.forEach((card, i) => {
+                const isCredit = card.type === 'Credit';
+                const bgClass = isCredit ? 'card-bg-1' : 'card-bg-2';
+                const used = card.limit - card.available;
+                const percent = (used / card.limit) * 100;
+                
+                const wrapper = document.createElement('div');
+                wrapper.className = 'card-wrapper';
+                
+                // Add card UI
+                wrapper.innerHTML = `
+                    <div class="credit-card-ui ${bgClass} ${card.frozen ? 'frozen' : ''}" id="ui-${card.id}">
+                        <div class="card-glass-accent accent-1"></div>
+                        <div class="card-glass-accent accent-2"></div>
+                        
+                        <div class="card-top">
+                            <div class="chip"></div>
+                            <div style="font-weight:600; font-size:1.125rem;">${card.type}</div>
+                        </div>
+                        
+                        <div class="card-number">${card.number}</div>
+                        
+                        <div class="card-bottom">
+                            <div style="display:flex; gap: 2rem;">
+                                <div class="card-holder">
+                                    <span class="holder-label">Card Holder</span>
+                                    <span class="holder-name">${data.user.name}</span>
+                                </div>
+                                <div class="card-holder">
+                                    <span class="expiry-label">Expires</span>
+                                    <span class="expiry-date">${card.expiry}</span>
+                                </div>
+                            </div>
+                            <div class="card-network">${card.network}</div>
+                        </div>
+                    </div>
+
+                    <div class="card-controls">
+                        <div class="card-limits">
+                            <div class="limit-row">
+                                <span class="text-muted">Total Limit</span>
+                                <span style="font-weight:600;">₹${card.limit.toLocaleString('en-IN')}</span>
+                            </div>
+                            <div class="limit-row">
+                                <span class="text-muted">Available</span>
+                                <span style="font-weight:600;">₹${card.available.toLocaleString('en-IN')}</span>
+                            </div>
+                            <div class="limit-bar-bg">
+                                <div class="limit-bar-fill" style="width: ${percent}%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div style="display:flex; flex-direction:column; gap:0.25rem;">
+                                <span style="font-weight:500; font-size:0.875rem;">Freeze Card</span>
+                                <span class="text-xs text-muted">Temporarily disable transactions</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="freeze-${card.id}" ${card.frozen ? 'checked' : ''} onchange="toggleFreeze('${card.id}')">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-row">
+                            <div style="display:flex; flex-direction:column; gap:0.25rem;">
+                                <span style="font-weight:500; font-size:0.875rem;">Online Payments</span>
+                                <span class="text-xs text-muted">Enable web transactions</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked onchange="Toast.show('Settings Updated')">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+                cardsGrid.appendChild(wrapper);
+            });
+        });
+
+        window.toggleFreeze = function(cardId) {
+            const data = JSON.parse(localStorage.getItem('bankingData'));
+            const card = data.cards.find(c => c.id === cardId);
+            if(card) {
+                card.frozen = !card.frozen;
+                localStorage.setItem('bankingData', JSON.stringify(data));
+                
+                const ui = document.getElementById(`ui-${cardId}`);
+                if(card.frozen) {
+                    ui.classList.add('frozen');
+                    Toast.show(`Card ${card.number.slice(-4)} has been frozen.`, 'warning');
+                } else {
+                    ui.classList.remove('frozen');
+                    Toast.show(`Card ${card.number.slice(-4)} is now active.`, 'success');
+                }
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust Bank | Accounts</title>
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .account-card {
+            padding: 1.5rem;
+            border-top: 4px solid var(--primary-blue);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .account-card.current {
+            border-top-color: var(--accent-red);
+        }
+        .acc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .acc-type {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .acc-number {
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            letter-spacing: 1px;
+        }
+        .acc-status {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--border-radius-sm);
+            background: var(--success-bg);
+            color: var(--success);
+            font-weight: 600;
+        }
+        .acc-balance-section {
+            display: flex;
+            flex-direction: column;
+        }
+        .acc-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+        .acc-balance {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .acc-actions {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body class="app-body">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <h1>FinTrust</h1>
+            </div>
+            <button class="menu-toggle" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="accounts.html" class="nav-link">
+                        <i class="fas fa-wallet"></i>
+                        <span>Accounts</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="transactions.html" class="nav-link">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="transfer.html" class="nav-link">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Transfer Money</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="cards.html" class="nav-link">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Cards</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <a href="#" class="nav-link text-danger" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="mobileMenuOpen">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">My Accounts</h2>
+            </div>
+            
+            <div class="header-right">
+                <button class="theme-toggle header-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <!-- Reusing Notification from dashboard -> omitting code for brevity -->
+                <div class="user-profile-wrapper">
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar">AJ</div>
+                        <div class="user-info">
+                            <span class="user-name" id="userNameLabel">Alex Johnson</span>
+                            <span class="user-type">Premium User</span>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </div>
+                    <!-- Profile Dropdown -->
+                    <div class="dropdown-menu profile-menu" id="profileMenu">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="far fa-user"></i> My Profile
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item text-danger" id="dropdownLogoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="dashboard-container">
+            <div class="card-header" style="margin-bottom: 1.5rem;">
+                <h3>Account Summary</h3>
+                <button class="btn btn-primary"><i class="fas fa-plus"></i> Open New Account</button>
+            </div>
+
+            <div class="accounts-grid" id="accountsList">
+                <!-- Data populated by JS -->
+            </div>
+
+            <!-- Mini Statement -->
+            <div class="dashboard-card glass-card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h3>Mini Statement</h3>
+                    <div class="select-wrapper">
+                        <select class="custom-select" id="miniStatementAccount">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                </div>
+                <div class="transaction-list" id="miniStatementList">
+                    <!-- Data populated by JS -->
+                </div>
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <a href="transactions.html" class="btn btn-outline" style="border-radius: var(--border-radius-pill);">View Detailed Statement</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = JSON.parse(localStorage.getItem('bankingData'));
+            if (!data) return;
+
+            const accountsList = document.getElementById('accountsList');
+            const miniSelect = document.getElementById('miniStatementAccount');
+
+            data.accounts.forEach(acc => {
+                // Populate Account Card
+                const card = document.createElement('div');
+                card.className = `dashboard-card glass-card account-card ${acc.type.toLowerCase()}`;
+                card.innerHTML = `
+                    <div class="acc-header">
+                        <div>
+                            <div class="acc-type">${acc.type} Account</div>
+                            <div class="acc-number">${acc.id}</div>
+                        </div>
+                        <span class="acc-status">Active</span>
+                    </div>
+                    <div class="acc-balance-section">
+                        <span class="acc-label">Available Balance</span>
+                        <span class="acc-balance">${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(acc.balance)}</span>
+                    </div>
+                    <div class="acc-actions">
+                        <a href="transfer.html?from=${acc.id}" class="btn btn-outline btn-block text-sm" style="padding: 0.5rem;">Transfer</a>
+                        <button class="btn btn-outline btn-block text-sm" style="padding: 0.5rem;" onclick="Toast.show('Statement requested on email', 'success')">Statement</button>
+                    </div>
+                `;
+                accountsList.appendChild(card);
+
+                // Populate Select Option
+                const opt = document.createElement('option');
+                opt.value = acc.id;
+                opt.textContent = `${acc.type} - ${acc.id}`;
+                miniSelect.appendChild(opt);
+            });
+
+            // Populate Mini Statement (Shared logic from dashboard.js essentially)
+            const txList = document.getElementById('miniStatementList');
+            const recentTxs = data.transactions.slice(0, 5);
+            recentTxs.forEach(tx => {
+                const isCredit = tx.type === 'credit';
+                const item = document.createElement('div');
+                item.className = 'transaction-item';
+                item.innerHTML = `
+                    <div class="tx-left">
+                        <div class="tx-icon ${tx.type}">
+                            <i class="fas ${isCredit ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
+                        </div>
+                        <div class="tx-details">
+                            <span class="tx-title">${tx.description}</span>
+                            <span class="tx-date">${new Date(tx.date).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <span class="tx-amount ${tx.type}">${isCredit ? '+' : '-'} ₹${new Intl.NumberFormat('en-IN').format(tx.amount)}</span>
+                        <div class="text-xs text-muted" style="margin-top:2px;">${tx.status}</div>
+                    </div>
+                `;
+                txList.appendChild(item);
+            });
+        });
+    </script>
+</body>
+</html>
